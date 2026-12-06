@@ -1,6 +1,8 @@
 {
   "description": "An interactive Hebrew Hanukkah bingo raffle for family game nights, letting hosts draw illustrated items, track past picks, and keep the game moving on a TV screen.",
-  "robots": { "index": false },
+  "robots": {
+    "index": false
+  },
   "accessibility": {
     "addBypassLinks": false,
     "ignoreReducedMotion": false
