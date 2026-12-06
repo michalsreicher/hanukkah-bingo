@@ -36,21 +36,18 @@
   inherits: false;
   initial-value: 0deg;
 }
+.mixing .paper, .dropped-card {
+  z-index: calc(4 + 3 * sin(var(--lap)));
+  transform:
+    perspective(700px)
+    translate3d(calc((28cqw + 6cqw * var(--orbit-lane)) * cos(var(--lap))), calc((34% + 15% * var(--orbit-lane)) * sin(var(--lap))), calc(72px * sin(var(--lap))))
+    rotateZ(var(--lap))
+    rotateY(calc(48deg * cos(var(--lap))))
+    rotateX(calc(30deg * sin(var(--lap))))
+    scale(calc(var(--orbit-size) + .10 * sin(var(--lap))));
+}
 @media (prefers-reduced-motion: no-preference) {
-  .mixing .paper, .dropped-card {
-    animation: shuffle-orbit 1.55s linear var(--orbit-offset, 0s) infinite;
-    z-index: calc(4 + 3 * sin(var(--lap)));
-    transform:
-      perspective(700px)
-      translate3d(calc(28cqw * cos(var(--lap))), calc(34% * sin(var(--lap))), calc(72px * sin(var(--lap))))
-      rotateZ(var(--lap))
-      rotateY(calc(48deg * cos(var(--lap))))
-      rotateX(calc(30deg * sin(var(--lap))))
-      scale(calc(.58 + .13 * sin(var(--lap))));
-  }
-  .paper:nth-child(2) { --orbit-offset: -.517s; }
-  .paper:nth-child(3) { --orbit-offset: -1.033s; }
-  .paper:nth-child(2):last-child { --orbit-offset: -.775s; }
+  .mixing .paper { animation: shuffle-orbit 1.55s linear var(--orbit-offset) infinite; }
   .dropped-card {
     animation:
       shuffle-orbit 1.55s linear var(--orbit-offset, 0s) infinite paused,
