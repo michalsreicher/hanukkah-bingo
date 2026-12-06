@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap');
+@import 'tailwindcss';
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    font-family: Heebo, Arial, sans-serif;
+    background: #f7f2e8;
+    color: #18263e;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 5px;
+  }
+}
+
+.stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.22' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+.paper { box-shadow: 5px 7px 0 #18263e; }
+.left-card { transform: translate(-47%, 5%) rotate(-17deg) scale(.86); }
+.right-card { transform: translate(47%, 5%) rotate(17deg) scale(.86); }
+.middle-card { z-index: 1; transform: translateY(-4%) rotate(-4deg); }
+.single-card { transform: rotate(-4deg); }
+.raffle-field { container-type: inline-size; }
+@property --lap {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mixing .paper, .dropped-card {
+    animation: shuffle-orbit 1.55s linear var(--orbit-offset, 0s) infinite;
+    z-index: calc(4 + 3 * sin(var(--lap)));
+    transform:
+      perspective(700px)
+      translate3d(calc(28cqw * cos(var(--lap))), calc(34% * sin(var(--lap))), calc(72px * sin(var(--lap))))
+      rotateZ(var(--lap))
+      rotateY(calc(48deg * cos(var(--lap))))
+      rotateX(calc(30deg * sin(var(--lap))))
+      scale(calc(.58 + .13 * sin(var(--lap))));
+  }
+  .paper:nth-child(2) { --orbit-offset: -.517s; }
+  .paper:nth-child(3) { --orbit-offset: -1.033s; }
+  .paper:nth-child(2):last-child { --orbit-offset: -.775s; }
+  .dropped-card {
+    animation:
+      shuffle-orbit 1.55s linear var(--orbit-offset, 0s) infinite paused,
+      card-drop .65s cubic-bezier(.5, .05, .85, .55) both;
+  }
+  .returning .paper {
+    animation:
+      shuffle-orbit 1.55s linear var(--orbit-offset, 0s) infinite,
+      card-rise .7s cubic-bezier(.18, .8, .24, 1) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dropped-card { visibility: hidden; }
+}
+@keyframes card-drop {
+  from { translate: 0 0; rotate: 0deg; }
+  to { translate: 0 130vh; rotate: 70deg; visibility: hidden; }
+}
+@keyframes card-rise {
+  from { translate: 0 65vh; rotate: -45deg; }
+  to { translate: 0 0; rotate: 0deg; }
+}
+@keyframes shuffle-orbit {
+  from { --lap: 0deg; }
+  to { --lap: 360deg; }
+}
