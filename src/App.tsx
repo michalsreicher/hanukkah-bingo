@@ -37,6 +37,7 @@ export default function App() {
         </div>
         <div className="flex flex-wrap items-center gap-x-4">
           <button className="min-h-11 cursor-pointer text-sm font-bold underline underline-offset-4" onClick={() => { setHistory([]); setMixing(false) }}>התחלת משחק חדש <span aria-hidden="true" className="mr-1 text-xl">↻</span></button>
+          <a href={`${import.meta.env.BASE_URL}hanukkah_bingo_14_boards.pdf`} target="_blank" rel="noreferrer" className="min-h-11 inline-flex items-center text-sm font-bold underline underline-offset-4">הורדת לוחות להדפסה</a>
           <details className="group">
             <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full border-2 border-[#18263e] bg-[#fbd553] px-4 text-sm font-extrabold [&::-webkit-details-marker]:hidden">
               <span className="group-open:hidden">איך משחקים?</span>
